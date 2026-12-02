@@ -1,0 +1,75 @@
+\documentclass[superscriptaddress,onecolumn,floatfix]{revtex4-2}
+
+\usepackage{graphicx}
+\usepackage{epsfig}
+\usepackage{color}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{array}
+\usepackage[loose]{units}
+\usepackage{hyperref}
+\urlstyle{same}% typeset \url/\nolinkurl in the surrounding font
+\makeatletter\def\UrlBreaks{\do\/\do\-\do\_\do\.\do\?\do\=\do\&}\makeatother% allow breaks inside long URLs
+\usepackage{cleveref}
+\usepackage{braket}
+\usepackage[caption=false]{subfig}
+\usepackage[english]{babel}
+\usepackage{letltxmacro}
+
+\pdfcompresslevel=9
+
+\LetLtxMacro{\ORIGselectlanguage}{\selectlanguage}
+\makeatletter
+\DeclareRobustCommand{\selectlanguage}[1]{%
+    \@ifundefined{alias@\string#1}
+      {\ORIGselectlanguage{#1}}
+      {\begingroup\edef\x{\endgroup
+         \noexpand\ORIGselectlanguage{\@nameuse{alias@#1}}}\x}%
+}
+\newcommand{\definelanguagealias}[2]{%
+  \@namedef{alias@#1}{#2}%
+}
+\makeatother
+
+\definelanguagealias{en}{english}
+
+
+\begin{document}
+                            
+\begin{abstract}
+  This guide discusses the details of fuse taps and how to do multiple fuse taps correctly. 
+\end{abstract}
+\title{Selectable CAN fuse tap information}
+\author{Electroniq Buttons Boutique}
+\email{support@electroniqbuttons.com}
+\date{\today}
+
+\maketitle
+
+% \begin{figure}[h]
+%   \subfloat[]{\label{subfig:overview:harness}
+%   \includegraphics[height=1.95in]{../../../harnesses/head_unit_MITM/photos/whole_harness.jpg} } \\
+%   \subfloat[]{\label{subfig:overview:trim}
+%   \includegraphics[width=6in]{photos/overview_labeled.jpg} }
+%    \caption{(a) Man-in-the-middle harness. (b) Overview of trim panels involved. \label{fig:overview}}
+% \end{figure}
+
+\section{Fuse tap wiring}
+\begin{figure}[h]
+  \subfloat[]{\label{subfig:fusetap:wiring}
+  \includegraphics[height=3in]{photos/fuse_tap_wiring.png}  }
+  \subfloat[]{\label{subfig:fusetap:double_stolen}
+  \includegraphics[height=3in]{photos/double_fusetap_visionroof_stolen.jpg} } 
+   \caption{a) Fuse tap wiring: H1, H2 and H3 are shorted together. L1 and L2 are shorted together. H3 and L3 are shorted together by the included fuse. H2 and L2 would be shorted together by an additional fuse. b) Working dashcam + selectable CAN configuration on a lower-trim Ioniq 5: fuse 18, ``Solar Charger/Vision Roof'' fuse is borrowed for one upside-down fuse tap while the other takes its spot. \label{fig:fusetap}}
+\end{figure}
+  
+The wiring of a fuse tap is shown in \ref{subfig:fusetap:wiring}. The fuse box fuse ports have hot on the right-hand side and the load on the left-hand side. With the fuse tap oriented such that the fuse faces up and the wire runs left from the fuse port, H3 is shorted to the hot side of the fuse port. If reversed, there is no connection between H3, L3 and the hot side of the fuse port, unless you add a second fuse to connect H2 and L2. 
+
+\section{Why this matters}
+
+As a consequence of this, there is a correct orientation for the fuse tap, and doubling with a dash cam would require an additional fuse. (For Ioniq 5s that aren't Project 45, fuse 8: ``Solar Charger'', is available.) If you do have a dash cam or other load already occupying the spare slot you intend to use, it's a better idea to properly tap an existing fuse. The best choice depends on your car. If you send us a photo of your fuse box and trim, we can advise on the best fuse to tap. We will add working configurations here. 
+
+For lower-trim Ioniq 5s without the vision roof, a configuration that works is shown in Figure \ref{subfig:fusetap:double_stolen}: fuse 18 (yellow), ``Solar Charger/Vision Roof'' (neither present on a lower-trim Ioniq 5) is removed, added to the lower, upside-down fuse tap in spare 2, and the other fuse tap is placed right-side up in the fuse 18 slot. 
+
+\appendix 
+\end{document}
