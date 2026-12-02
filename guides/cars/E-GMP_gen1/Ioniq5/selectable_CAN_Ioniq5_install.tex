@@ -75,6 +75,11 @@ Kit components:
   \item 70mm double-sided tape (two pieces included for redundancy)
   \item 4 zip ties
 \end{enumerate}
+
+Optional tools:
+\begin{enumerate}
+  \item Fuse tap/pliers
+\end{enumerate}
   
 \section{Step 1: Remove 12V Negative Terminal} \label{sect:1}
 First, always disconnect the 12V battery before removing any electrical connectors! Removing a live electrical connector could cause a discharge and destroy a connector or ECU in your car.
@@ -105,24 +110,26 @@ This step will cover the installation of the harness into the ICU. Note that the
 
 Step-by-step instructions:
 \begin{enumerate}
-  \item (Optional) Remove ICU-H following \href{https://github.com/dragz/explorationsincarhacking/blob/main/articles/getting_past_the_secure_gateway/getting_past_the_secure_gateway.md}{these instructions} (\href{https://github.com/dragz/explorationsincarhacking/blob/main/articles/getting_past_the_secure_gateway/getting_past_the_secure_gateway.md}{\nolinkurl{https://github.com/dragz/explorationsincarhacking/blob/main/articles/getting_past_the_secure_gateway/getting_past_the_secure_gateway.md}})
-  \item Install the fuse tap into spare 2 for always-on operation, or spare 1 for on-with-car-on operation (Figure \ref{subfig:harness:fusetap})
+  \item (Optional for easier access) Remove ICU-H following \href{https://github.com/dragz/explorationsincarhacking/blob/main/articles/getting_past_the_secure_gateway/getting_past_the_secure_gateway.md}{these instructions} (\href{https://github.com/dragz/explorationsincarhacking/blob/main/articles/getting_past_the_secure_gateway/getting_past_the_secure_gateway.md}{\nolinkurl{https://github.com/dragz/explorationsincarhacking/blob/main/articles/getting_past_the_secure_gateway/getting_past_the_secure_gateway.md}}) or \href{https://youtu.be/yMLuuQDNEs4}{this video} (\href{https://youtu.be/yMLuuQDNEs4}{\nolinkurl{https://youtu.be/yMLuuQDNEs4}})
+  \item Install the fuse tap into spare 2 for always-on operation, or spare 1 for on-with-car-on operation (Figure \ref{subfig:harness:fusetap}); make sure the tap is oriented such that the red wire runs left from the fuse port; if you already have a dashcam in spare 2, see the separate \href{https://github.com/tylerharvey/Ioniq5_CAN/blob/main/guides/harnesses/selectable_CAN/fuse_tap_notes.pdf}{fuse tap notes} (\href{https://github.com/tylerharvey/Ioniq5_CAN/blob/main/guides/harnesses/selectable_CAN/fuse_tap_notes.pdf}{\nolinkurl{https://github.com/tylerharvey/Ioniq5_CAN/blob/main/guides/harnesses/selectable_CAN/fuse_tap_notes.pdf}})
   \item Remove ICU-H connector (Figure \ref{subfig:harness:ICU-H})
   \item Insert the harness female side into the ICU 
   \item Insert the female connector you removed into the harness male side 
-  \item Mount bracket on the side of the blue connector, so that the OBD face will point down (Figure \ref{subfig:harness:obd_mount})
+  \item Mount bracket; there are choices here depending on your fuse configuration; one option is on the right side of the ICU, above the blue connector (Figure \ref{subfig:harness:obd_mount})
   \item Insert the OBD port into the bracket
   \item Insert WiCAN into OBD port
 \end{enumerate}
 
 \begin{figure}[h]
   \subfloat[]{\label{subfig:harness:fusetap}
-  \includegraphics[height=1.5in,angle=0]{photos/fuse_tap_in_wrong.jpg} } 
+  \includegraphics[height=1.5in,angle=0]{../../../harnesses/selectable_CAN/photos/single_tap_and_mount.jpg} } 
   \subfloat[]{\label{subfig:harness:ICU-H}
   \includegraphics[height=1.5in,angle=0]{photos/icu-h_harness_in.jpg} }  
   \subfloat[]{\label{subfig:harness:obd_mount}
+  \includegraphics[height=1.5in,angle=0]{photos/mount_from_side.jpg} } 
+  \subfloat[]{\label{subfig:harness:obd_mount_2}
   \includegraphics[height=1.5in,angle=0]{photos/obd_mounted_icuh.jpg} } 
-   \caption{(a) Fuse tap doubled with dashcam fuse tap on spare 2. Note that this will not work as depicted and requires a second fuse on the lower fuse tap. (b) ICU-H (green arrow) with harness installed; male harness connector (red arrow) mated with original female connector. (c) OBD port mounted on bracket. \label{fig:harness}}
+   \caption{(a) Fuse tap on spare 2. (b) ICU-H (green arrow) with harness installed; male harness connector (red arrow) mated with original female connector. (c) OBD port mounted on upper right of ICU. (d) Another OBD mount option, best for flipped fuse taps because of wire length constraints. \label{fig:harness}}
 \end{figure}
 
 \section{Step 3: Clean up} \label{sect:3}
