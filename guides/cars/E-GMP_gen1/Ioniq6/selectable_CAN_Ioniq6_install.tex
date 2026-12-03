@@ -1,0 +1,105 @@
+\documentclass[superscriptaddress,onecolumn,floatfix]{revtex4-2}
+
+\usepackage{graphicx}
+\usepackage{epsfig}
+\usepackage{color}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{array}
+\usepackage[loose]{units}
+\usepackage{hyperref}
+\urlstyle{same}% typeset \url/\nolinkurl in the surrounding font
+\makeatletter\def\UrlBreaks{\do\/\do\-\do\_\do\.\do\?\do\=\do\&}\makeatother% allow breaks inside long URLs
+\usepackage{cleveref}
+\usepackage{braket}
+\usepackage[caption=false]{subfig}
+\usepackage[english]{babel}
+\usepackage{letltxmacro}
+
+\pdfcompresslevel=9
+
+\LetLtxMacro{\ORIGselectlanguage}{\selectlanguage}
+\makeatletter
+\DeclareRobustCommand{\selectlanguage}[1]{%
+    \@ifundefined{alias@\string#1}
+      {\ORIGselectlanguage{#1}}
+      {\begingroup\edef\x{\endgroup
+         \noexpand\ORIGselectlanguage{\@nameuse{alias@#1}}}\x}%
+}
+\newcommand{\definelanguagealias}[2]{%
+  \@namedef{alias@#1}{#2}%
+}
+\makeatother
+
+\definelanguagealias{en}{english}
+
+
+\begin{document}
+                            
+\begin{abstract}
+  This is a placeholder for a proper guide. The best documentation available is this \href{https://youtu.be/ELDezrqwGp0}{GV60 video guide} (\href{https://youtu.be/ELDezrqwGp0}{\nolinkurl{https://youtu.be/ELDezrqwGp0}}). See also the \href{https://youtube.com/playlist?list=PLYCTmVJH4UYqnw87UZAaqMo1GrOv0cJaL}{video guides} (\href{https://youtube.com/playlist?list=PLYCTmVJH4UYqnw87UZAaqMo1GrOv0cJaL}{\nolinkurl{https://youtube.com/playlist?list=PLYCTmVJH4UYqnw87UZAaqMo1GrOv0cJaL}})
+\end{abstract}
+\title{Selectable CAN install guide}
+\author{Electroniq Buttons Boutique}
+\email{support@electroniqbuttons.com}
+\date{\today}
+
+\maketitle
+
+\section{Introduction}
+This guide describes the steps to install the selectable CAN harness into an Ioniq 6 CCU. 
+
+Necessary tools:
+\begin{enumerate}
+  \item 10mm socket or adjustable wrench for 12V battery
+\end{enumerate}
+
+Kit components:
+\begin{enumerate}
+  \item Selectable CAN harness
+  \item WiCAN
+  \item 60mm OBD mount bracket
+  \item 60mm double-sided tape (two pieces included for redundancy)
+  \item 4 zip ties
+\end{enumerate}
+
+\section{Step 1: Remove 12V Negative Terminal} \label{sect:1}
+First, always disconnect the 12V battery before removing any electrical connectors! Removing a live electrical connector could cause a discharge and destroy a connector or ECU in your car.
+
+Step-by-step instructions:
+\begin{enumerate}
+  \item Open hood (Figure \ref{subfig:12V:hood})
+  \item Open frunk 
+  \item Remove panel covering 12V (Figure \ref{subfig:12V:panel})
+  \item Loosen nut on negative side with a 10mm socket (Figure \ref{subfig:12V:nut})
+  \item Remove negative terminal (Figure \ref{subfig:12V:terminal})
+\end{enumerate}
+
+\begin{figure}[h]
+  \subfloat[]{\label{subfig:12V:hood}
+  \includegraphics[height=1.5in]{../Ioniq5/photos/open_hood.jpg} } 
+  \subfloat[]{\label{subfig:12V:panel}
+  \includegraphics[height=1.5in]{../Ioniq5/photos/remove_panel.jpg} }  \\
+  \subfloat[]{\label{subfig:12V:nut}
+  \includegraphics[height=1.5in]{../Ioniq5/photos/loosen_nut.jpg} } 
+  \subfloat[]{\label{subfig:12V:terminal}
+  \includegraphics[height=1.5in]{../Ioniq5/photos/disconnect_terminal.jpg} } 
+   \caption{(a) Open the hood. (b) Remove panel covering 12V. (c) Loosen nut on negative terminal. (d) Remove negative terminal. \label{fig:12V}}
+\end{figure}
+
+\section{Step 2: Harness Install} \label{sect:2}
+This step will cover the installation of the harness into the CCU. 
+
+\section{Step 3: Clean up} \label{sect:3}
+Reconnect 12V battery negative terminal. The WiCAN should immediately show a blue light.
+
+\subsection{WiCAN setup}
+The WiCAN by default provides a WiFi access point. Look for a network named \texttt{WiCAN\_xxxxxxx}, where \texttt{xxxxxxx} is the device ID of your unit, and connect to it with the default password \texttt{@meatpi\#}. From a phone, the network can take a few seconds to appear, and your phone will warn you that it has no internet access; stay connected anyway. Then open \href{http://192.168.80.1}{http://192.168.80.1} in a browser to reach the configuration interface. (A WiCAN Pro, not officially supported, uses \href{http://192.168.0.10}{http://192.168.0.10} instead.)
+
+In the ``Settings'' tab, change the access point password. With the default password, anyone within WiFi range of your car who knows the default password could unlock your car (yes, this feature is coming!). If you leave the WiCAN in access point mode, we also suggest disabling BLE for now.
+
+Optionally, the WiCAN can be configured in station mode to join your home WiFi so that you can reach it from inside the house. In the ``Settings'' tab, set ``Mode'' to ``AP+Station'', enter your network's ``SSID'' and ``Password'', and press ``Submit changes''. The WiCAN keeps broadcasting its own access point, so you cannot lock yourself out this way. However, access point mode in ``AP+Station'' can be a bit finicky, so we recommend AP only unless you're using Home Assistant or similar to grab data from your car. The ``Status'' tab then shows the ``Station IP'' your router assigned, which is the address to use from your home network.
+
+The full WiCAN WiFi documentation is at \href{https://meatpihq.github.io/wican-fw/config/wifi}{https://meatpihq.github.io/wican-fw/config/wifi}.
+\appendix 
+\end{document}
