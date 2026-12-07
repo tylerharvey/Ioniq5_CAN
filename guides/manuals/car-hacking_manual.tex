@@ -51,7 +51,22 @@ The kit is designed to work on most E-GMP cars. The ICU-H harness is designed fo
 \section{Basic Kit Setup}
 Start with the \href{https://github.com/tylerharvey/Ioniq5_CAN/tree/main/guides/}{installation guides} (\href{https://github.com/tylerharvey/Ioniq5_CAN/tree/main/guides/}{\nolinkurl{https://github.com/tylerharvey/Ioniq5_CAN/tree/main/guides/}}). See \href{https://meatpihq.github.io/wican-fw/config/wifi}{WiCAN docs} (\href{https://meatpihq.github.io/wican-fw/config/wifi}{\nolinkurl{https://meatpihq.github.io/wican-fw/config/wifi}}) for basic WiCAN setup. This is not necessary to start reverse engineering, but highly recommended for security.
 
-\section{SavvyCAN}
+\subsection{WiCAN-EB-S3 Warning}
+
+If you're using a selectable CAN harness with the WiCAN-EB-S3, you \textbf{must} set the CAN Connection Mode on the "Buttons" page away from the default "MITM" before driving. Accidental forwarding between two independent busses will cause errors that at a minimum may distract you from driving. Future firmware may handle this automatically, but for now, please be careful. 
+
+\section{What can you do with this}
+At the moment, there are a number of in-development projects to use the selectable CAN harness, and no fully finished, polished products (this kit is priced accordingly). You can of course use the selectable CAN harness for manual preconditioning, but we recommend the preconditioning kit instead for that purpose. 
+
+The following is a (partial) list of in-progress projects:
+\begin{enumerate}
+  \item Remote climate (see \href{https://github.com/L1Z3/wicant-i-precondition/tree/feat/remote-commands}{the remote commands branch} (\href{https://github.com/L1Z3/wicant-i-precondition/tree/feat/remote-commands}{\nolinkurl{https://github.com/L1Z3/wicant-i-precondition/tree/feat/remote-commands}})
+  \item CAN-FD reverse engineering (see \href{https://github.com/L1Z3/wicant-i-precondition/tree/feat/can-fd-savvycan}{the CAN-FD branch} (\href{https://github.com/L1Z3/wicant-i-precondition/tree/feat/can-fd-savvycan}{\nolinkurl{https://github.com/L1Z3/wicant-i-precondition/tree/feat/can-fd-savvycan}})
+\end{enumerate}
+
+As these are in-progress projects, documentation is minimal; contact us if you'd like to use them before they're stable. 
+
+\section{Reverse engineering with SavvyCAN/SavvyLens}
 There are many ways to grab CAN logs with a WiCAN, but most people choose \href{https://www.savvycan.com/}{SavvyCAN} (\href{https://www.savvycan.com/}{\nolinkurl{https://www.savvycan.com/}}) for ease of use and features. A minimal set of instructions is available \href{https://meatpihq.github.io/wican-fw/savvycan/usage}{here} (\href{https://meatpihq.github.io/wican-fw/savvycan/usage}{\nolinkurl{https://meatpihq.github.io/wican-fw/savvycan/usage}}). We hope to offer more soon.
 
 A fork of SavvyCAN actively developed by members of this E-GMP car-hacking community, \href{https://github.com/SuperSuave/SavvyLens}{SavvyLens} (\href{https://github.com/SuperSuave/SavvyLens}{\nolinkurl{https://github.com/SuperSuave/SavvyLens}}), has features designed for our reverse-engineering context, such as signal bookmarking and a nicer signal viewer.
@@ -60,7 +75,11 @@ A fork of SavvyCAN actively developed by members of this E-GMP car-hacking commu
 
 Sending CAN frames to your car when attempting to reverse engineer can put ECUs in strange states. We've seen issues with the climate bar and brightness adjustment when trying to reverse engineer those ECUs. If your car is acting strangely, disconnect the 12V for 30 minutes to do a hard reset. Note: you will lose BMS data, so please save that before doing this.
 
-\subsection{Winter Tires}
+\section{Claude}
+
+If you use Anthropic's Claude, it may tell you to cut CAN lines. This has happened to multiple people. Don't listen to it. Ask us for help or try another large language model if Claude is telling you to cut wires. 
+
+\section{Winter Tires}
 
 One user has reported that the kit interfered with pairing with his winter tire TPMS. We think that this was potentially due to wireless interference from the WiCAN and would recommend removing the WiCAN temporarily when installing winter tires. We would appreciate hearing about any additional experiences with this.
 
