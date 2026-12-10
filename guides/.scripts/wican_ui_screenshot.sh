@@ -5,7 +5,7 @@
 #
 # Usage:
 #   wican_ui_screenshot.sh <homepage_full.html> <tab-id> <out.png> [--width W] [--height H]
-#                          [--scale N] [--car-model auto|ioniq5|ev6|ioniq6]
+#                          [--scale N] [--car-model auto|ioniq5|ev6|ioniq6] [--buses N]
 #
 #   <homepage_full.html>  path to the firmware's main/homepage_full.html
 #   <tab-id>              HTML id of the tab to show (e.g. buttons_tab, status_view)
@@ -19,6 +19,12 @@
 #                         \includegraphics height/width in the manual, not here.
 #   --car-model           value for the "Select Vehicle" dropdown (default: auto,
 #                         the device default, which filters nothing by car)
+#   --buses               CAN busses the board reports (default 1). Two-bus
+#                         boards (WICAN_PROTO, WICAN_EB_FD) return
+#                         can_bus_count=2 from /check_status, which reveals the
+#                         .can1_row rows; pass 2 to render what an EB-FD-S3 owner
+#                         sees ("CAN Connection Mode" on Buttons, the CAN1 rows
+#                         on Settings).
 #
 # Browser: found automatically, in this order — google-chrome,
 # google-chrome-stable, chromium, chromium-browser, chromium-headless-shell.
@@ -50,7 +56,7 @@ set -euo pipefail
 die() { echo "error: $*" >&2; exit 1; }
 
 if [ "$#" -lt 3 ]; then
-    echo "usage: $0 <homepage_full.html> <tab-id> <out.png> [--width W] [--height H] [--scale N] [--car-model auto|ioniq5|ev6|ioniq6]" >&2
+    echo "usage: $0 <homepage_full.html> <tab-id> <out.png> [--width W] [--height H] [--scale N] [--car-model auto|ioniq5|ev6|ioniq6] [--buses N]" >&2
     exit 2
 fi
 
@@ -61,6 +67,7 @@ WIDTH=900
 HEIGHT=1200
 SCALE=2
 CAR_MODEL=auto
+BUSES=1
 
 shift 3
 while [ "$#" -gt 0 ]; do
@@ -69,9 +76,14 @@ while [ "$#" -gt 0 ]; do
         --height) HEIGHT="$2"; shift 2 ;;
         --scale) SCALE="$2"; shift 2 ;;
         --car-model) CAR_MODEL="$2"; shift 2 ;;
+        --buses) BUSES="$2"; shift 2 ;;
         *) echo "unknown arg: $1" >&2; exit 2 ;;
     esac
 done
+
+case "$BUSES" in
+    ''|*[!0-9]*) echo "unknown --buses: $BUSES (expected a positive integer)" >&2; exit 2 ;;
+esac
 
 case "$CAR_MODEL" in
     auto|ioniq5|ev6|ioniq6) ;;
@@ -157,6 +169,14 @@ cat >> "$RENDERED" << EOF
   // activation-button <select> shows options no real car offers, because the
   // options are hidden client-side rather than omitted from the markup
   if (typeof updatePreconButtonVisibility === "function") { updatePreconButtonVisibility(); }
+  // two-bus boards (WICAN_PROTO, WICAN_EB_FD) report can_bus_count=2, which is
+  // what reveals the .can1_row rows; also fill the mode help like a real device
+  // does on load, so the render matches the shipping EB-FD-S3 build
+  if ($BUSES > 1) {
+    var can1 = document.querySelectorAll(".can1_row");
+    for (var k=0;k<can1.length;k++){ can1[k].style.display = ""; }
+  }
+  if (typeof updatePreconModeHelp === "function") { updatePreconModeHelp(); }
   // record the bottom edge of the submit button for cropping
   var sub = document.getElementById("submit_button");
   if (sub) { document.title = "SUBMIT_BOTTOM=" + Math.round(sub.getBoundingClientRect().bottom); }
