@@ -1,0 +1,10 @@
+{
+  "output_dir": "gvret_recordings/{time}",
+  "filename": "{ip}.csv",
+  "hosts": ["192.168.0.223"],
+  "port": 23,
+  "metadata_filename": "metadata.json",
+  "prompt": "note> ",
+  "label": null,
+  "no_notes": false
+}
